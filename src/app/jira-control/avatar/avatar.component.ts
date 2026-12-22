@@ -1,9 +1,11 @@
 import { Component, Input } from '@angular/core';
+import { NgClass, NgStyle } from '@angular/common';
 
 @Component({
-  selector: 'j-avatar',
-  templateUrl: './avatar.component.html',
-  styleUrls: ['./avatar.component.scss']
+    selector: 'j-avatar',
+    templateUrl: './avatar.component.html',
+    styleUrls: ['./avatar.component.scss'],
+    imports: [NgClass, NgStyle]
 })
 export class AvatarComponent {
   @Input() avatarUrl: string;

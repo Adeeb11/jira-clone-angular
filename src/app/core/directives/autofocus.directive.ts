@@ -3,7 +3,7 @@ import { AfterContentInit, Directive, ElementRef, Input, OnDestroy } from '@angu
 const BASE_TIMER_DELAY = 10;
 
 @Directive({
-  selector: '[jAutofocus]'
+    selector: '[jAutofocus]'
 })
 export class AutofocusDirective implements AfterContentInit, OnDestroy {
   @Input('jAutofocus') enable: boolean | string;

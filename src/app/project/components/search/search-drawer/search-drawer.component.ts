@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { JIssue } from '@trungk18/interface/issue';
 import { ProjectQuery } from '@trungk18/project/state/project/project.query';
@@ -9,15 +9,20 @@ import { combineLatest, Observable, of } from 'rxjs';
 import { map, switchMap, debounceTime, startWith } from 'rxjs/operators';
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { IssueModalComponent } from '../../issues/issue-modal/issue-modal.component';
+import { SvgIconComponent } from '../../../../jira-control/svg-icon/svg-icon.component';
+import { IssueResultComponent } from '../issue-result/issue-result.component';
+import { AsyncPipe } from '@angular/common';
+import { InputComponent } from '../../../../jira-control/input/input.component';
 
 @Component({
-  selector: 'search-drawer',
-  templateUrl: './search-drawer.component.html',
-  styleUrls: ['./search-drawer.component.scss']
+    selector: 'search-drawer',
+    templateUrl: './search-drawer.component.html',
+    styleUrls: ['./search-drawer.component.scss'],
+    imports: [InputComponent, IssueResultComponent, SvgIconComponent, AsyncPipe]
 })
 @UntilDestroy()
 export class SearchDrawerComponent implements OnInit {
-  searchControl: FormControl = new FormControl('');
+  searchControl: UntypedFormControl = new UntypedFormControl('');
   results$: Observable<JIssue[]>;
   recentIssues$: Observable<JIssue[]>;
 
@@ -57,7 +62,7 @@ export class SearchDrawerComponent implements OnInit {
       nzWidth: 1040,
       nzClosable: false,
       nzFooter: null,
-      nzComponentParams: {
+      nzData: {
         issue$: this._projectQuery.issueById$(issue.id)
       }
     });

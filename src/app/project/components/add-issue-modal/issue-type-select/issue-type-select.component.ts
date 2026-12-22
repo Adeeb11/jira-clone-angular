@@ -2,16 +2,20 @@ import { Component, Input } from '@angular/core';
 import { IssueType } from '@trungk18/interface/issue';
 import { IssueUtil } from '@trungk18/project/utils/issue';
 import { IssueTypeWithIcon } from '@trungk18/interface/issue-type-icon';
-import { FormControl } from '@angular/forms';
+import { UntypedFormControl, ReactiveFormsModule } from '@angular/forms';
 import { ProjectConst } from '@trungk18/project/config/const';
+import { SvgIconComponent } from '../../../../jira-control/svg-icon/svg-icon.component';
+
+import { NzSelectComponent, NzOptionComponent } from 'ng-zorro-antd/select';
 
 @Component({
-  selector: 'issue-type-select',
-  templateUrl: './issue-type-select.component.html',
-  styleUrls: ['./issue-type-select.component.scss']
+    selector: 'issue-type-select',
+    templateUrl: './issue-type-select.component.html',
+    styleUrls: ['./issue-type-select.component.scss'],
+    imports: [NzSelectComponent, ReactiveFormsModule, NzOptionComponent, SvgIconComponent]
 })
 export class IssueTypeSelectComponent {
-  @Input() control: FormControl;
+  @Input() control: UntypedFormControl;
 
   issueTypes: IssueTypeWithIcon[];
 
